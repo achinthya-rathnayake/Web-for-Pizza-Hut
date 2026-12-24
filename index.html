@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Pizza Shop</title>
+<meta name="claude:search" content="An animated pizza shop website with a colour-changing pizza slider, a sideways menu, a pull-away slice, a topping builder and a mood picker. Visitors browse pizzas and send an order on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div><b class="shop"></b><a href="#menu">Menu</a><a href="#build">Build yours</a><a class="btn" data-order>Order now</a></div></nav>
+
+<div id="heroWrap"><header id="hero">
+  <div id="wipe"></div><h1 id="word"></h1><div id="ring"></div><canvas id="big" width="1100" height="1100"></canvas>
+  <div id="info" aria-live="polite"></div><div id="dots"></div>
+<div id="flash"></div></header></div>
+
+<section class="tall" id="menu"><div class="pin"><div id="track">
+  <div class="panel intro"><h2>Pick your favourite pizza</h2></div>
+</div></div></section>
+
+<section class="tall night" id="pull" style="height:300vh"><div class="pin"><div class="split">
+  <div><h2>Grab the first slice</h2><p>Scroll and watch the cheese stretch.</p></div>
+  <canvas id="slice" width="900" height="900"></canvas>
+</div></div></section>
+
+<section class="tall" id="steps" style="height:520vh"><div class="pin"><div class="split">
+  <div><h2 id="stepName"></h2><p id="stepText"></p></div>
+  <canvas id="stepC" width="700" height="700"></canvas>
+</div></div></section>
+
+<section class="night split" id="build">
+  <div><h2>Build your own</h2><div class="chips" id="chips"></div><a class="btn" id="send">Order this pizza</a></div>
+  <canvas id="mine" width="700" height="700"></canvas>
+</section>
+
+<section class="split" id="moods">
+  <div><h2>What are you craving?</h2><div id="moodList"></div></div>
+  <canvas id="moodC" width="700" height="700"></canvas>
+</section>
+
+<dialog id="orderDialog" aria-labelledby="orderTitle">
+  <form id="orderForm">
+    <div class="orderHead"><div><p class="orderKicker">FRESH FROM THE OVEN</p><h2 id="orderTitle">Place your order</h2></div><button class="orderClose" type="button" aria-label="Close order form">×</button></div>
+    <div class="orderFields">
+      <label>Your name<input name="customerName" autocomplete="name" required></label>
+      <label>Phone number<input name="customerPhone" type="tel" autocomplete="tel" required></label>
+      <label class="orderWide">Delivery address<textarea name="address" autocomplete="street-address" rows="2" required></textarea></label>
+      <label>Choose a pizza<select name="pizza" id="orderPizza" required></select></label>
+      <label>Size<select name="size"><option>Regular</option><option>Large</option><option>Extra large</option></select></label>
+      <label>Quantity<input name="quantity" type="number" min="1" max="20" value="1" required></label>
+      <label class="orderWide">Extra details<textarea name="notes" id="orderNotes" rows="2" placeholder="Toppings or delivery notes"></textarea></label>
+    </div>
+    <p id="orderStatus" role="status"></p>
+    <button class="btn orderSubmit" type="submit">Continue with order</button>
+    <p class="orderFoot">Your order details will open in WhatsApp to send to the shop.</p>
+  </form>
+</dialog>
+
+<footer><h2>Hot pizza is one message away</h2><p style="margin:16px 0 24px" class="shop"></p><a class="btn" data-order>Open order form</a></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
